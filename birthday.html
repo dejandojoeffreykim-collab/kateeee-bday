@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday, my love</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff0f5;--bg2:#ffe0ea;--ink:#4a1b33;--soft:#8a4a66;--rose:#d94b86;--petal:#f7a8c4;--paper:#fffafc;--leaf:#6a9a6c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a0f1e;--bg2:#3a1629;--ink:#ffe4ee;--soft:#e9a9c4;--rose:#ff7fb0;--petal:#f27fab;--paper:#3a1629;--leaf:#7fb182;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a0f1e;--bg2:#3a1629;--ink:#ffe4ee;--soft:#e9a9c4;--rose:#ff7fb0;--petal:#f27fab;--paper:#3a1629;--leaf:#7fb182;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.7 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.1;margin:0}
+section{padding:4.5rem 1.25rem;max-width:980px;margin:0 auto;position:relative}
+.hero{min-height:100svh;display:flex;flex-direction:column;text-align:center;max-width:none;padding:0}
+.hero .top{padding:2.5rem 1.25rem 0;position:relative;z-index:10}
+.hero h1{font-size:clamp(2.6rem,10vw,5.6rem);font-style:italic;font-weight:400}
+.hero h1 b{font-weight:600;color:var(--rose)}
+.hero .hint{margin:.8rem 0 0}
+.field{flex:1;min-height:400px;position:relative;overflow:hidden;margin-top:1rem;background:linear-gradient(to bottom,transparent 30%,var(--bg2))}
+.fl{position:absolute;height:auto;overflow:visible;cursor:pointer;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite alternate;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
+.pt{transform-origin:50px 50px;transform-box:view-box;transform:rotate(var(--a)) scale(var(--s,.12));transition:transform 1.4s cubic-bezier(.2,.9,.3,1.2) calc(var(--i)*60ms)}
+.open .pt{--s:1}
+.open .pt.in{--s:.62}
+.hint{font-size:.95rem;color:var(--soft);transition:opacity .6s}
+@keyframes sway{to{transform:rotate(2.5deg)}}
+.letter{background:var(--paper);border-radius:6px 28px 6px 28px;padding:2.2rem 1.6rem;max-width:640px;margin:0 auto;box-shadow:0 18px 50px -20px color-mix(in srgb,var(--rose) 55%,transparent);border:1px solid color-mix(in srgb,var(--petal) 50%,transparent)}
+.letter h2{font-size:2rem;font-style:italic;margin-bottom:1rem}
+.letter p{font-family:Fraunces,Georgia,serif;font-size:1.15rem;line-height:1.85;margin:0 0 1rem}
+.letter .sign{font-style:italic;color:var(--rose);margin:1.4rem 0 0}
+h2.t{font-size:clamp(1.8rem,6vw,2.8rem);font-style:italic;text-align:center;margin-bottom:.4rem}
+.sub{text-align:center;color:var(--soft);margin:0 0 2.2rem}
+.garden{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.2rem 1rem}
+.g{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;padding:.8rem .6rem 1rem;border-radius:20px;background:var(--bg2);transition:background .4s}
+.g:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.g svg{width:96px;height:96px;overflow:visible}
+.g span{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:1.02rem;line-height:1.45;max-height:0;opacity:0;overflow:hidden;transition:max-height .7s,opacity .7s .2s;margin-top:.2rem}
+.g.open span{max-height:9rem;opacity:1}
+.g:not(.open)::after{content:"Tap to open";font-size:.85rem;color:var(--soft)}
+.wish{text-align:center}
+.btn{font:500 1.05rem "DM Sans",sans-serif;background:var(--rose);color:#fff;border:0;border-radius:999px;padding:.95rem 2.1rem;cursor:pointer;box-shadow:0 10px 26px -10px var(--rose);transition:transform .2s}
+.btn:active{transform:scale(.96)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.wishtext{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:clamp(1.4rem,5vw,2.1rem);margin-top:1.8rem;min-height:3em;opacity:0;transition:opacity 1.2s}
+.wishtext.on{opacity:1}
+footer{text-align:center;color:var(--soft);padding:2rem 1rem 3rem;font-size:.9rem}
+.fall{position:fixed;top:-30px;left:0;width:14px;height:18px;border-radius:150% 0 150% 0;background:var(--petal);opacity:.75;pointer-events:none;z-index:5;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
+@media (prefers-reduced-motion:reduce){.fl{animation:none}.fall{display:none}.pt{transition-duration:.01s}}
+</style>
+</head>
+<body>
+
+<section class="hero" id="top">
+  <div class="top">
+    <h1>Happy Birthday,<br><b id="name"></b></h1>
+    <p class="hint">Tap any flower</p>
+  </div>
+  <div class="field" id="field"></div>
+</section>
+
+<section>
+  <div class="letter">
+    <h2 id="greet"></h2>
+    <div id="msg"></div>
+    <p class="sign" id="sign"></p>
+  </div>
+</section>
+
+<section>
+  <h2 class="t">Reasons I love you</h2>
+  <p class="sub">Open each flower.</p>
+  <div class="garden" id="garden"></div>
+</section>
+
+<section class="wish">
+  <h2 class="t">One last thing</h2>
+  <p class="sub">Close your eyes, think of a wish, then press the button.</p>
+  <button class="btn" id="wishBtn">Make a wish</button>
+  <div class="wishtext" id="wishText" aria-live="polite"></div>
+</section>
+
+<footer>Made with love, just for you.</footer>
+
+<script>
+/* ===== EDIT THESE ===== */
+const NAME = "Decem";
+const GREETING = "Dear " + NAME + ",";
+const MESSAGE = [
+  "Today is your special day, and I want you to feel how loved you are.",
+  "Thank you for being patient with and for making me laugh on the hard days",
+  "I hope this year brings you everything you wish for and I hope I get to be there for all of it."
+];
+const SIGNOFF = "-Jofet";
+const REASONS = [
+  "You know how to cheer me up on my bad days.",
+  "You know how to handle me if I'm overthinking about our future.",
+  "You listen to all of my dreams without laughing.",
+  "You believe in me even when I doubt myself.",
+  "You are my favorite person!",
+  "Kate walang ligooooo!!!!!"
+];
+const WISH = "May every wish you make this year bloom.";
+/* ======================= */
+
+const NS = "http://www.w3.org/2000/svg";
+function flower(c1, c2, c3){
+  let s = "";
+  for(let i = 0; i < 8; i++) s += `<ellipse class="pt" style="--a:${i*45}deg;--i:${i}" cx="50" cy="27" rx="11" ry="23" fill="${c1}"/>`;
+  for(let i = 0; i < 8; i++) s += `<ellipse class="pt in" style="--a:${i*45+22.5}deg;--i:${i+4}" cx="50" cy="27" rx="9" ry="22" fill="${c2}"/>`;
+  return s + `<circle cx="50" cy="50" r="7" fill="${c3}" class="pt" style="--a:0deg;--i:12"/>`;
+}
+document.getElementById("name").textContent = NAME;
+document.title = "Happy Birthday, " + NAME;
+document.getElementById("greet").textContent = GREETING;
+document.getElementById("msg").innerHTML = MESSAGE.map(m => `<p>${m}</p>`).join("");
+document.getElementById("sign").textContent = SIGNOFF;
+
+/* Flower field: rows go from small (far back) to big (front).
+   Each row is [width px, head height % from top].
+   DENSITY: bigger number = more flowers. MAXROW: cap per row (keeps big screens smooth). */
+(function(){
+  const DENSITY = 1.3, MAXROW = 60;
+  const field = document.getElementById("field");
+  const C = [["#f7a8c4","#ec6fa0","#ffd36b"],["#ffc2d6","#ff8fb5","#fff1a8"],["#f48fb1","#d94b86","#ffe08a"],["#ffd0e0","#f59ac0","#ffc857"],["#e98bb4","#c2427a","#fff0a0"]];
+  const rows = [[24,10],[34,20],[46,31],[62,43],[84,57],[112,72],[150,88]];
+  const k = Math.max(.6, Math.min(1, innerWidth/900));
+  const W = innerWidth;
+  rows.forEach(([bw, y], r) => {
+    const w = bw*k, n = Math.min(MAXROW, Math.ceil(W*DENSITY/w));
+    for(let j = 0; j < n; j++){
+      const s = w*(.85 + Math.random()*.3);
+      const x = (j + Math.random())/n*W - s/2;
+      const p = C[Math.floor(Math.random()*C.length)];
+      const el = document.createElementNS(NS, "svg");
+      el.setAttribute("viewBox", "0 0 100 200");
+      el.setAttribute("class", "fl");
+      el.style.cssText = `width:${s}px;left:${x}px;top:calc(${y}% - ${s*.5}px);z-index:${r};opacity:${.5 + r*.08};animation-duration:${3.5 + Math.random()*3}s;animation-delay:-${Math.random()*5}s`;
+      el.innerHTML = `<path d="M50 50 C47 110 53 160 50 200" stroke="#6a9a6c" stroke-width="3.5" fill="none"/><path d="M50 135 C30 129 20 117 18 105 C36 107 48 117 50 135Z" fill="#6a9a6c"/>${flower(...p)}`;
+      el.addEventListener("click", () => petals(8));
+      field.appendChild(el);
+      setTimeout(() => el.classList.add("open"), 300 + r*300 + Math.random()*700);
+    }
+  });
+})();
+
+const palettes = [
+  ["#f7a8c4","#ec6fa0","#ffd36b"],["#ffc2d6","#ff8fb5","#fff1a8"],["#f48fb1","#d94b86","#ffe08a"],
+  ["#ffd0e0","#f59ac0","#ffc857"],["#e98bb4","#c2427a","#fff0a0"],["#ffb3cd","#ff7aa8","#ffd36b"]
+];
+const garden = document.getElementById("garden");
+REASONS.forEach((r, i) => {
+  const p = palettes[i % palettes.length];
+  const b = document.createElement("button");
+  b.className = "g";
+  b.setAttribute("aria-expanded", "false");
+  b.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><g>${flower(...p)}</g></svg><span>${r}</span>`;
+  b.addEventListener("click", () => {
+    const open = b.classList.toggle("open");
+    b.setAttribute("aria-expanded", open);
+    if(open) petals(5);
+  });
+  garden.appendChild(b);
+});
+
+function petals(n){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const cols = ["#f7a8c4","#ec6fa0","#ffc2d6","#ff8fb5"];
+  for(let i = 0; i < n; i++){
+    const d = document.createElement("div");
+    d.className = "fall";
+    d.style.left = Math.random()*100 + "vw";
+    d.style.background = cols[i % cols.length];
+    d.style.setProperty("--dx", (Math.random()*160 - 80) + "px");
+    d.style.setProperty("--rot", (Math.random()*720 - 360) + "deg");
+    d.style.animationDuration = (4 + Math.random()*4) + "s";
+    d.style.animationDelay = (Math.random()*1.2) + "s";
+    d.style.transform = "scale(" + (.7 + Math.random()*.9) + ")";
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 10500);
+  }
+}
+/* Falling petals: a burst on load, then a steady drizzle */
+setTimeout(() => petals(22), 600);
+setInterval(() => petals(6), 2500);
+
+document.getElementById("wishBtn").addEventListener("click", () => {
+  const w = document.getElementById("wishText");
+  w.textContent = WISH; w.classList.add("on");
+  petals(40);
+});
+</script>
+</body>
+</html>
